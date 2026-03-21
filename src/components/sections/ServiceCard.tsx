@@ -19,7 +19,9 @@ export default function ServiceCard({ title, description, icon, link, index }: S
         ref={ref}
         className={cn(
           "group bg-card rounded-lg p-6 shadow-card hover:shadow-card-hover transition-all duration-500 hover:-translate-y-2 cursor-pointer border border-transparent hover:border-accent/20",
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          isVisible
+            ? "opacity-100 translate-y-0 h-48"
+            : "opacity-0 translate-y-8",
         )}
         style={{ transitionDelay: `${index * 100}ms` }}
       >
@@ -29,7 +31,9 @@ export default function ServiceCard({ title, description, icon, link, index }: S
         <h3 className="font-heading text-xl font-semibold mb-2 group-hover:text-accent transition-colors">
           {title}
         </h3>
-        <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
+        <p className="text-muted-foreground text-sm leading-relaxed">
+          {description}
+        </p>
       </div>
     </Link>
   );
