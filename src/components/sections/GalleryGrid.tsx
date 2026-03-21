@@ -18,7 +18,7 @@ export default function GalleryGrid({ limit }: GalleryGridProps) {
   }, [images.length]);
   const prev = useCallback(() => {
     setLightboxIndex((i) =>
-      i !== null ? (i - 1 + images.length) % images.length : null
+      i !== null ? (i - 1 + images.length) % images.length : null,
     );
   }, [images.length]);
 
@@ -61,10 +61,10 @@ export default function GalleryGrid({ limit }: GalleryGridProps) {
               e.changedTouches[0]
             ) {
               const deltaX = Math.abs(
-                e.changedTouches[0].clientX - touchStartRef.current.x
+                e.changedTouches[0].clientX - touchStartRef.current.x,
               );
               const deltaY = Math.abs(
-                e.changedTouches[0].clientY - touchStartRef.current.y
+                e.changedTouches[0].clientY - touchStartRef.current.y,
               );
               // Если движение было минимальным, это был тап на фон
               if (deltaX < 10 && deltaY < 10) {
@@ -134,14 +134,14 @@ function GalleryItem({
   onClick: () => void;
 }) {
   const { ref, isVisible } = useScrollReveal();
-  const heights = ["h-48", "h-64", "h-56", "h-72", "h-52"];
+  const heights = ["h-48", "h-48", "h-48", "h-48", "h-48"];
 
   return (
     <div
       ref={ref}
       className={cn(
         "break-inside-avoid group cursor-pointer overflow-hidden rounded-lg relative transition-all duration-700",
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8",
       )}
       style={{ transitionDelay: `${index * 80}ms` }}
       onClick={onClick}
@@ -152,7 +152,7 @@ function GalleryItem({
         loading="lazy"
         className={cn(
           "w-full object-cover transition-transform duration-700 group-hover:scale-110",
-          heights[index % heights.length]
+          heights[index % heights.length],
         )}
       />
       <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/40 transition-all duration-500 flex items-end p-4">

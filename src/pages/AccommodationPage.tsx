@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import Hero from "@/components/sections/Hero";
 import { Section, SectionHeader } from "@/components/layout/Section";
-import cottageImg from "@/assets/cottage.jpg";
 import building1 from "@/assets/Habitation/building-1.jpg";
 import building2 from "@/assets/Habitation/building-2.jpg";
 import building3 from "@/assets/Habitation/building-3.jpg";
@@ -14,6 +13,7 @@ import building9 from "@/assets/Habitation/building-9.jpg";
 import building10 from "@/assets/Habitation/building-10.jpg";
 import building11 from "@/assets/Habitation/building-11.jpg";
 import cottage1 from "@/assets/Habitation/cottage-1.jpg";
+import cottage2 from "@/assets/Habitation/cottage-2.jpg";
 import village1 from "@/assets/Habitation/village-1.jpg";
 import bathhouse1 from "@/assets/Habitation/bathhouse-1.jpg";
 interface Room {
@@ -110,7 +110,7 @@ export default function AccommodationPage() {
       <Hero
         title="Проживание"
         subtitle="Комфортное размещение в сердце природы"
-        image={cottageImg}
+        image={cottage2}
         compact
       />
 
@@ -147,8 +147,12 @@ export default function AccommodationPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 <div className="relative z-10 h-full flex flex-col items-center justify-center text-center p-4">
-                  <span className="text-card/70 text-sm mb-1">{room.capacity}</span>
-                  <h3 className="font-heading text-xl font-bold text-card">{room.name}</h3>
+                  <span className="text-card/70 text-sm mb-1">
+                    {room.capacity}
+                  </span>
+                  <h3 className="font-heading text-xl font-bold text-card">
+                    {room.name}
+                  </h3>
                 </div>
               </Link>
             ))}
